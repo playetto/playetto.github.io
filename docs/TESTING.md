@@ -1,4 +1,4 @@
-# Testing report: statistics (version 1.4.2)
+# Testing report: statistics (versions 1.4.2 and 1.4.3)
 
 30 December 2026. 650 unit tests pass, and 228 browser tests of the platform, records, brand, daily challenge, desktop and statistics on every screen size. The tests of the four games' own rules in the browser were last run for 1.4.1. No game's code has changed since.
 
@@ -8,6 +8,7 @@
 | Privacy | A count holds the name of what happened and nothing else. No cookie goes with it. No other file speaks to another server | Pass |
 | Elsewhere | On any other address, nothing is sent | Pass |
 | Blocked | With the counter blocked, the game plays and saves as before, without an error | Pass |
+| Told (1.4.3) | The settings say in both languages that openings and wins are counted, on every screen size, and only where they are | Pass |
 
 # Earlier: ready for the public (version 1.4.1)
 

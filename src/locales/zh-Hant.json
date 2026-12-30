@@ -61,6 +61,7 @@
     "issueBlocked": "這個瀏覽器不允許儲存，進度只會保留到關閉頁面為止。",
     "language": "語言",
     "soundNote": "音樂和音效在各遊戲裡設定。",
+    "countingNote": "我們會計算遊戲打開和過關的次數，不記錄是誰在玩。",
     "savesTitle": "你的紀錄",
     "keepConnecting": "正在讀取你帳號裡的紀錄。",
     "keepAccount": "已存在你的 Claude 帳號，重新整理或換裝置都還在。",

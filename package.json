@@ -1,6 +1,6 @@
 {
   "name": "playetto",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "private": true,
   "type": "module",
   "description": "PLAYETTO: A Playground for the Mind. An independent puzzle game platform.",

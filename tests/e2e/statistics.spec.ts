@@ -50,3 +50,16 @@ test('anywhere else nothing is counted', async ({ page, context }) => {
   await expect(page.getByRole('heading', { level: 1, name: /SORTED|整理/ })).toBeVisible();
   expect(outside).toEqual([]);
 });
+
+test('the settings tell players about it, in both languages, where it happens and nowhere else', async ({ page, context, baseURL }) => {
+  await publicSite(context, baseURL!, 'counts');
+  await page.goto('https://playetto.github.io/#preferences');
+  for (const [button, words] of [['English', 'We count how often games are opened and levels are won, never who is playing.'], ['中文', '我們會計算遊戲打開和過關的次數，不記錄是誰在玩。']] as const) {
+    await page.getByRole('button', { name: button }).click();
+    await expect(page.getByText(words)).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.goto('/#preferences');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText(/We count how often|我們會計算/)).toHaveCount(0);
+});

@@ -7,6 +7,8 @@ import type { Raw } from '../components/html';
 export interface PageData {
   readonly progress: ProgressService;
   readonly daily: DailyService<ReleasedGame>;
+  /** Openings and wins are being counted here. */
+  readonly counting: boolean;
 }
 
 export interface Page {

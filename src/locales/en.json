@@ -61,6 +61,7 @@
     "issueBlocked": "This browser blocks saving, so progress lasts until you close the page.",
     "language": "Language",
     "soundNote": "Music and sound effects are set inside each game.",
+    "countingNote": "We count how often games are opened and levels are won, never who is playing.",
     "savesTitle": "Your records",
     "keepConnecting": "Looking for the records in your account.",
     "keepAccount": "Saved in your Claude account. They stay after a refresh, and on your other devices.",

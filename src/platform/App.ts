@@ -32,7 +32,7 @@ export class App {
   private shownEntry = '';
 
   constructor(private readonly root: HTMLElement, gameContainer: HTMLElement, private readonly progress: ProgressService, private readonly drafts: Drafts, private readonly statistics: Statistics) {
-    this.data = { progress, daily: new DailyService(RELEASED, progress) };
+    this.data = { progress, daily: new DailyService(RELEASED, progress), counting: statistics.counting };
     this.launcher = new GameLauncher(gameContainer, (game, container) => this.hostFor(game, container), () => progress.ready);
     setLanguage(progress.language(navigator.languages ?? [navigator.language]));
     onLanguageChange((language) => {

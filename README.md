@@ -81,7 +81,7 @@ Any other static host works too: run `npm run build` and upload the contents of 
 ## Privacy
 
 - No advertising, no cookies, no sign-up. The game asks for no name, age or other personal details.
-- On its public site, https://playetto.github.io/, it counts how often PLAYETTO and each game are opened and each level is won. It uses [GoatCounter](https://www.goatcounter.com/help/privacy) for this, sends nothing else about the player, and stores nothing on their device. GoatCounter works out the country, browser and system from the request, keeps no IP address, and shows totals only. Every other copy of the game counts nothing.
+- On its public site, https://playetto.github.io/, it counts how often PLAYETTO and each game are opened and each level is won. It uses [GoatCounter](https://www.goatcounter.com/help/privacy) for this, sends nothing else about the player, and stores nothing on their device. GoatCounter works out the country, browser and system from the request, keeps no IP address, and shows totals only. The settings tell players so. Every other copy of the game counts nothing.
 - Apart from that, everything it needs is in the page and it contacts no other server.
 - Results, settings and the time a game was last played are stored in the player's own browser. Clearing the browser's data deletes them.
 - Opened as a page inside Claude, it also keeps a copy of the results in the private storage of the player's Claude account.

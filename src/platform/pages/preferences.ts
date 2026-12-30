@@ -9,7 +9,7 @@ import type { Page } from './types';
 const KEEPING = { connecting: 'keepConnecting', account: 'keepAccount', waiting: 'keepWaiting', browser: 'keepBrowser' } as const satisfies Record<KeepingStatus, string>;
 
 export const preferencesPage: Page = {
-  content: ({ progress }) => html`
+  content: ({ progress, counting }) => html`
     ${pageHeader()}
     <main class="page">
       <h1 tabindex="-1">${t('settings')}</h1>
@@ -29,6 +29,7 @@ export const preferencesPage: Page = {
         <button type="button" data-save="restore">${t('backupRestore')}</button>
         <p class="answer" role="status"></p>
       </section>
+      ${counting ? html`<p class="note">${t('countingNote')}</p>` : ''}
     </main>`,
 
   bind: (root, { progress }) => {

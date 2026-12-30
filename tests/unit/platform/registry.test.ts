@@ -69,7 +69,7 @@ describe('homepage', () => {
   const page = (levels: number) => {
     const progress = new ProgressService(new MemoryStorage(), RELEASED);
     for (const id of RELEASED[0]!.levelIds.slice(0, levels)) progress.for('one-line').saveRecord(id, () => ({ stars: 3, bestMoves: 9, completions: 1 }));
-    return homePage.content({ progress, daily: new DailyService(RELEASED, progress) }).markup;
+    return homePage.content({ progress, daily: new DailyService(RELEASED, progress), counting: false }).markup;
   };
   const figure = (markup: string, name: string): string | undefined => new RegExp(`data-figure="${name}"><dt>[^<]*</dt><dd class="[^"]*">([^<]*)`).exec(markup)?.[1];
 
