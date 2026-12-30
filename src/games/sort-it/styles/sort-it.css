@@ -1,0 +1,831 @@
+/*
+ * SORTETTO: a soft laboratory. Warm paper, clear glass, six quiet colours that belong to the balls.
+ * Everything that holds something is shaped like a tube: flat at the mouth, round at the bottom.
+ */
+.sort-it {
+  --glass: #8c877c;
+  --sorted: #56745c;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.sort-it > section {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  height: 100%;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 16px) max(16px, env(safe-area-inset-left));
+  animation: sort-it-in 0.16s ease-out;
+}
+
+/* The page itself is locked while a game is open, so long screens scroll inside. */
+.sort-it > .scrolls {
+  width: 100%;
+  padding-inline: max(16px, (100% - 528px) / 2);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@keyframes sort-it-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.sort-it :is(h1, h2, p, dl, dd, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.sort-it ol {
+  list-style: none;
+}
+
+.sort-it h1 {
+  outline: none;
+}
+
+.sort-it button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sort-it button:focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+.sort-it small {
+  color: var(--muted);
+  font-weight: var(--regular);
+}
+
+.sort-it .shading {
+  position: absolute;
+}
+
+/* Top bar */
+.sort-it .head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+}
+
+.sort-it .head h1 {
+  flex: 1;
+  font-size: 22px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.15;
+}
+
+.sort-it .round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.sort-it .round[data-do='back'],
+.sort-it .round[data-do='exit'],
+.sort-it .result .round {
+  margin-left: -12px;
+}
+
+.sort-it .round[data-do='settings'] {
+  margin: 0 -12px 0 auto;
+}
+
+.sort-it .round:active {
+  background: var(--stone);
+}
+
+/* The main button is a tube on its side, with a ball at the round end. */
+.sort-it .main {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 58px;
+  padding: 0 10px 0 22px;
+  border-radius: 8px 29px 29px 8px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  text-align: left;
+}
+
+.sort-it .main span {
+  font-size: 19px;
+  font-weight: var(--bold);
+}
+
+.sort-it .main small {
+  margin-left: auto;
+  color: var(--stone);
+  font-size: 15px;
+}
+
+.sort-it .main i {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f3c4a0, var(--terracotta) 45%);
+  transition: transform 0.18s ease-out;
+}
+
+.sort-it .main small + i {
+  margin-left: 4px;
+}
+
+.sort-it .main:active i {
+  transform: translateX(-10px);
+}
+
+.sort-it .quiet {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 2px solid var(--glass);
+  border-radius: 8px 25px 25px 8px;
+  font-weight: var(--medium);
+}
+
+.sort-it .quiet:active {
+  background: var(--stone);
+}
+
+.sort-it nav {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.sort-it .stars {
+  display: inline-flex;
+}
+
+/* Start */
+.sort-it .home {
+  gap: clamp(10px, 2.4svh, 24px);
+}
+
+.sort-it .intro {
+  flex: none;
+}
+
+.sort-it .wordmark {
+  display: block;
+  width: min(100%, 430px);
+  height: auto;
+}
+
+.sort-it .intro p {
+  margin-top: 10px;
+  font-size: clamp(18px, 5.2vw, 23px);
+  font-weight: var(--medium);
+  letter-spacing: -0.01em;
+}
+
+.sort-it .scene {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  max-height: 430px;
+  margin: auto 0;
+}
+
+.sort-it .summary {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-weight: var(--medium);
+}
+
+.sort-it .gauge {
+  grid-column: 1 / -1;
+  height: 14px;
+  border: 2px solid var(--glass);
+  border-radius: 3px 7px 7px 3px;
+  background: #fff9;
+}
+
+.sort-it .gauge i {
+  display: block;
+  height: 100%;
+  border-radius: 0 5px 5px 0;
+  background: var(--sage);
+}
+
+/* Levels */
+.sort-it .total {
+  color: var(--muted);
+}
+
+.sort-it .chapter {
+  flex: none;
+  padding: 20px 0 8px;
+}
+
+.sort-it .chapter header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sort-it .chapter h2 {
+  font-size: 21px;
+  font-weight: var(--bold);
+  letter-spacing: -0.02em;
+}
+
+.sort-it .chapter header p {
+  color: var(--muted);
+}
+
+.sort-it .chapter ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 2.2vw, 14px);
+}
+
+.sort-it .level {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.sort-it .flask {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 92px;
+  padding: 11px 0 15px;
+  overflow: hidden;
+  border: 2px solid var(--glass);
+  border-radius: 3px 3px 34px 34px;
+  background: #fff9;
+}
+
+/* It fills up with the stars. */
+.sort-it .flask::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #b7c9ba;
+  transform: scaleY(var(--fill));
+  transform-origin: bottom;
+}
+
+.sort-it .flask > * {
+  position: relative;
+}
+
+.sort-it .flask b {
+  font-size: 22px;
+  font-weight: var(--bold);
+  line-height: 1.1;
+}
+
+.sort-it .flask .stars svg {
+  width: clamp(12px, 3.7vw, 16px);
+  height: auto;
+}
+
+.sort-it .level small {
+  display: block;
+  height: 20px;
+  margin-top: 5px;
+  font-size: clamp(12px, 3.3vw, 14px);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.sort-it .level.next .flask {
+  border-color: var(--charcoal);
+  box-shadow: 0 0 0 2px var(--charcoal);
+  background: #fff;
+}
+
+.sort-it .level.locked .flask {
+  border-color: var(--stone);
+  background: none;
+  color: var(--muted);
+}
+
+.sort-it .level.locked .flask b {
+  font-weight: var(--medium);
+}
+
+.sort-it .level:active .flask {
+  transform: translateY(2px);
+}
+
+.sort-it .level.refused .flask {
+  animation: sort-it-no 0.26s;
+}
+
+@keyframes sort-it-no {
+  25% {
+    transform: translateX(-5px);
+  }
+
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.sort-it .toast {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 24px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-weight: var(--medium);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.16s, transform 0.16s;
+  pointer-events: none;
+}
+
+.sort-it .toast.shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 340px) {
+  .sort-it .chapter ol:not(.shelf) {
+    gap: 4px;
+  }
+
+  .sort-it .level small {
+    font-size: 11.5px;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* A level */
+.sort-it > .play {
+  width: min(100%, 760px);
+  touch-action: none;
+}
+
+.sort-it .play h1 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.sort-it .count {
+  flex: none;
+  margin-right: 8px;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.sort-it .count strong {
+  font-size: 26px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.sort-it .count small {
+  display: block;
+  font-size: 14px;
+}
+
+.sort-it .board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.sort-it .touch {
+  position: absolute;
+  z-index: 4;
+}
+
+.sort-it .board button.touch:focus-visible {
+  outline-offset: -4px;
+  border-radius: 6px 6px 40px 40px;
+}
+
+.sort-it .tube {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+}
+
+.sort-it .tube.receiving {
+  z-index: 2;
+}
+
+.sort-it .rise {
+  position: absolute;
+  transition: transform 0.14s ease-out;
+}
+
+.sort-it .selected .rise {
+  transform: translateY(calc(var(--ball) * -0.16));
+}
+
+/* 138 x 504 units of a hundredth of a ball, with the mouth of the tube at 69, 30. */
+.sort-it .glass {
+  position: absolute;
+  top: calc(var(--ball) * -0.3);
+  left: calc(var(--ball) * -0.69);
+  width: calc(var(--ball) * 1.38);
+  overflow: visible;
+}
+
+.sort-it .selected .glass:last-child {
+  filter: drop-shadow(0 calc(var(--ball) * 0.12) calc(var(--ball) * 0.12) rgb(37 39 34 / 22%));
+}
+
+.sort-it .selected .glass:last-child path {
+  stroke: var(--charcoal);
+}
+
+.sort-it .selected .glass:last-child path:last-child {
+  stroke: #fff;
+}
+
+.sort-it .ball,
+.sort-it .goal {
+  position: absolute;
+  width: var(--ball);
+  height: var(--ball);
+  transform: translate(-50%, -50%) translateY(calc(var(--ball) * var(--y)));
+}
+
+.sort-it .ball {
+  transition: transform 0.14s ease-out;
+  will-change: transform;
+}
+
+.sort-it .ball svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sort-it .receiving .ball,
+.sort-it .over .ball {
+  transition: none;
+}
+
+.sort-it .stopper {
+  position: absolute;
+  visibility: hidden;
+}
+
+.sort-it .complete:not(.selected) .stopper {
+  visibility: visible;
+}
+
+.sort-it .refused .glass:last-child path {
+  stroke: #a34e25;
+}
+
+/* A hint: the ball to take, and the empty place it goes to. */
+.sort-it .wanted::after,
+.sort-it .goal {
+  border: 3px solid var(--charcoal);
+  border-radius: 50%;
+}
+
+.sort-it .wanted::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  animation: sort-it-pulse 1.1s ease-in-out infinite;
+}
+
+.sort-it .goal {
+  border-style: dashed;
+  animation: sort-it-pulse 1.1s 0.2s ease-in-out infinite;
+}
+
+@keyframes sort-it-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.sort-it .message {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-height: 50px;
+  padding: 0 8px;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sort-it .tools {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  transition: opacity 0.2s;
+}
+
+.sort-it .tools button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  height: 62px;
+  border: 2px solid var(--stone);
+  border-radius: 6px 6px 26px 26px;
+  font-size: 15px;
+  font-weight: var(--medium);
+}
+
+.sort-it .tools button:active {
+  background: var(--stone);
+}
+
+.sort-it .tools button:disabled {
+  color: #77766f;
+  opacity: 0.6;
+  cursor: default;
+}
+
+.sort-it .tools .urged {
+  border-color: var(--charcoal);
+  background: var(--butter);
+}
+
+.sort-it .over .tools {
+  opacity: 0;
+}
+
+/* Finished */
+.sort-it .result {
+  gap: clamp(6px, 3.4svh - 12px, 18px);
+}
+
+.sort-it .result .head p {
+  font-weight: var(--medium);
+}
+
+.sort-it .rack {
+  flex: 0 1 auto;
+  width: 100%;
+  height: clamp(110px, 27svh, 250px);
+  min-height: 84px;
+}
+
+.sort-it .result h1 {
+  flex: none;
+  font-size: clamp(38px, 11.6vw, 60px);
+  font-weight: var(--bold);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.sort-it .result .stars {
+  flex: none;
+  align-self: center;
+  gap: 10px;
+}
+
+.sort-it .result .stars svg {
+  width: clamp(38px, 11vw, 52px);
+  height: auto;
+}
+
+.sort-it .result .stars .on {
+  animation: sort-it-star 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.sort-it .result .stars .on:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.sort-it .result .stars .on:nth-child(2) {
+  animation-delay: 0.36s;
+}
+
+.sort-it .result .stars .on:nth-child(3) {
+  animation-delay: 0.52s;
+}
+
+@keyframes sort-it-star {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.6);
+  }
+}
+
+.sort-it .remark {
+  flex: none;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.sort-it .numbers {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.sort-it .numbers div {
+  padding: 2px 12px;
+  border-left: 2px solid var(--stone);
+}
+
+.sort-it .numbers div:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.sort-it .numbers dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.sort-it .numbers dd {
+  font-size: clamp(28px, 8.6vw, 38px);
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.sort-it .numbers dd small {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.sort-it .numbers .new dt {
+  color: var(--sorted);
+  font-weight: var(--bold);
+}
+
+.sort-it .result > .main {
+  margin-top: auto;
+}
+
+.sort-it .result > .quiet {
+  flex: none;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Records: each chapter is a tube on its side. */
+.sort-it .records .numbers {
+  padding: 14px 0 20px;
+}
+
+.sort-it .records .note {
+  flex: none;
+  color: var(--muted);
+}
+
+.sort-it .chapter .shelf {
+  position: relative;
+  gap: 0;
+  padding: 0 10px 0 4px;
+}
+
+.sort-it .shelf::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 58px;
+  border: 2px solid var(--glass);
+  border-radius: 3px 29px 29px 3px;
+  background: #fff9;
+}
+
+.sort-it .shelf li {
+  position: relative;
+  text-align: center;
+}
+
+.sort-it .shelf span {
+  display: grid;
+  place-items: center;
+  height: 58px;
+}
+
+.sort-it .shelf span > * {
+  grid-area: 1 / 1;
+}
+
+.sort-it .shelf svg {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.sort-it .shelf .shortest svg {
+  outline: 2.5px solid var(--charcoal);
+  outline-offset: 0;
+}
+
+.sort-it .shelf b {
+  color: var(--muted);
+  font-weight: var(--medium);
+}
+
+.sort-it .shelf .done b {
+  color: var(--charcoal);
+  font-weight: var(--bold);
+}
+
+.sort-it .shelf strong {
+  display: block;
+  padding-top: 5px;
+  font-size: 21px;
+  font-weight: var(--bold);
+  line-height: 1.2;
+}
+
+/* Settings */
+.sort-it .setting {
+  flex: none;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--stone);
+}
+
+.sort-it .setting:last-child {
+  border: 0;
+}
+
+.sort-it .setting h2 {
+  font-size: 19px;
+  font-weight: var(--bold);
+}
+
+.sort-it .setting p {
+  color: var(--muted);
+}
+
+.sort-it .sample {
+  display: block;
+  width: min(100%, 330px);
+  height: auto;
+  margin-top: 10px;
+}
+
+.sort-it .choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sort-it .choices button {
+  flex: 1;
+  height: 50px;
+  border: 2px solid var(--glass);
+  border-radius: 8px 25px 25px 8px;
+  font-weight: var(--medium);
+}
+
+.sort-it .choices button[aria-pressed='true'] {
+  border-color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--ivory);
+}

@@ -1,0 +1,115 @@
+/* The share panel, laid over whichever game opened it. */
+.share {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 20px;
+  width: min(100%, 460px);
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 24px calc(env(safe-area-inset-bottom) + 20px);
+  background: var(--ivory);
+  animation: share-in 0.18s ease-out;
+  outline: none;
+}
+
+.share::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--ivory);
+}
+
+@keyframes share-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.share header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.share header .logo {
+  height: 30px;
+  margin-right: 12px;
+}
+
+.share h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: var(--bold);
+  margin-right: auto !important;
+  letter-spacing: var(--tight);
+}
+
+.share img {
+  justify-self: center;
+  align-self: center;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  outline: 1px solid var(--stone);
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  touch-action: auto;
+}
+
+.share footer {
+  display: grid;
+  gap: 10px;
+}
+
+.share p {
+  min-height: 22px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.share button {
+  min-height: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font: var(--bold) 18px var(--font);
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.share button.quiet {
+  background: none;
+  color: var(--charcoal);
+  box-shadow: inset 0 0 0 1px var(--charcoal);
+}
+
+.share header button {
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  color: var(--charcoal);
+  font-size: 16px;
+}
+
+.share button:active {
+  opacity: 0.75;
+}
+
+.share button:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share {
+    animation: none;
+  }
+}

@@ -1,0 +1,174 @@
+@import '../fonts/fonts.css';
+@import '../../brand/tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Read by games to keep clear of notches and home bars. */
+#safe-area {
+  position: absolute;
+  visibility: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* A game fills the window. While one is open the page never scrolls, zooms or selects: every touch is the game's. */
+#game {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--ivory);
+}
+
+html.playing,
+html.playing body {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html.playing #platform {
+  display: none;
+}
+
+html.playing #game {
+  display: block;
+}
+
+#game canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* The first moment, before the page is ready. */
+.splash {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+}
+
+.splash .logo {
+  width: 84px;
+}
+
+/* Waiting: the symbol is put together, one module after another. */
+.building path {
+  animation: build 2s cubic-bezier(0.3, 0, 0.2, 1) infinite both;
+}
+
+.building .butter {
+  animation-delay: 0.14s;
+}
+
+.building .terracotta {
+  animation-delay: 0.28s;
+}
+
+.building .sage {
+  animation-delay: 0.42s;
+}
+
+@keyframes build {
+  0% {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+
+  18%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Appears only if a game takes a moment to arrive. */
+#game .waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  padding: 32px;
+  font-size: 17px;
+  font-weight: var(--medium);
+  text-align: center;
+  animation: appear 0.2s 0.3s both;
+}
+
+#game .waiting .logo {
+  width: 84px;
+}
+
+#game .waiting p {
+  margin: 0;
+}
+
+#game .waiting button {
+  min-height: 52px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font: var(--bold) 17px var(--font);
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+#rotate {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 32px;
+  place-content: center;
+  background: var(--ivory);
+  font-size: 22px;
+  font-weight: var(--bold);
+}
+
+@media (orientation: landscape) and (max-height: 430px) and (pointer: coarse) {
+  html.playing #rotate {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition: none !important;
+  }
+
+  /* The finished symbol, standing still. */
+  .building path {
+    animation: none !important;
+  }
+}

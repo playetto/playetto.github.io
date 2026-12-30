@@ -1,0 +1,49 @@
+{
+  "name": "playetto",
+  "version": "1.4.1",
+  "private": true,
+  "type": "module",
+  "description": "PLAYETTO: A Playground for the Mind. An independent puzzle game platform.",
+  "engines": {
+    "node": "^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "levels": "tsx scripts/check-one-line-levels.ts",
+    "levels:sort-it": "tsx scripts/check-sort-it-levels.ts",
+    "levels:tilt": "tsx scripts/check-tilt-levels.ts",
+    "levels:unblock": "tsx scripts/check-unblock-levels.ts",
+    "fonts": "tsx scripts/build-fonts.ts",
+    "brand": "tsx scripts/build-brand.ts",
+    "art:sort-it": "tsx scripts/build-sort-it-art.ts",
+    "art:tilt": "tsx scripts/build-tilt-art.ts",
+    "art:unblock": "tsx scripts/build-unblock-art.ts"
+  },
+  "dependencies": {
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "phaser": "^3.90.0",
+    "planck": "^1.5.1"
+  },
+  "devDependencies": {
+    "@fontsource/noto-sans-tc": "^5.3.2",
+    "@playwright/test": "^1.63.0",
+    "@types/fontkit": "^2.0.9",
+    "@types/node": "^22.20.8",
+    "fontkit": "^3.1.1",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "tsx": "^4.23.16",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,48 @@
+/*
+ * PLAYETTO design tokens. The platform takes every colour, size and weight from here.
+ * Games may use them, and are free to bring their own.
+ */
+:root {
+  color-scheme: light;
+
+  /* Foundation */
+  --ivory: #f5f2ea;
+  --charcoal: #252722;
+
+  /* Secondary */
+  --sage: #91a995;
+  --terracotta: #e5a16f;
+  --butter: #e8d98d;
+  --stone: #d9d2c4;
+
+  /* Made from the foundation, for text and lines of lesser weight. --muted keeps 4.5:1 on ivory. On butter use charcoal. */
+  --muted: #686862;
+  --line-on-dark: #6d6e68;
+  --pressed: #505a52;
+
+  /* Type */
+  --font: 'Space Grotesk', 'Noto Sans TC Game', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', 'Helvetica Neue', Arial, sans-serif;
+  --regular: 400;
+  --medium: 500;
+  --bold: 700;
+  /* A name of eight letters fills the column. */
+  --type-display: clamp(48px, (100vw - 40px) * 0.182, 104px);
+  --type-page: clamp(42px, 12.4vw, 64px);
+  --type-section: 36px;
+  --type-figure: 48px;
+  --type-lead: 26px;
+  --type-title: 21px;
+  --type-body: 16px;
+  --type-small: 14px;
+  --tight: -0.03em;
+
+  /* Space, in steps of 4 */
+  --gutter: max(20px, (100vw - 1200px) / 2);
+  --touch: 48px;
+
+  /*
+   * The brand frames the games and never outshines them. The logo's letters are 0.53 of this height,
+   * which keeps them below the letters of the smallest game title on any screen.
+   */
+  --logo: clamp(22px, 6.7vw, 27px);
+}

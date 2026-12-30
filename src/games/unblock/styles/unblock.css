@@ -1,0 +1,772 @@
+/*
+ * NUDGETTO: modular blocks. Everything is a slab on a grid, drawn flat with clean corners. Terracotta is
+ * the block that wants out, wherever it appears: on the board, in a lane, on the button that goes on.
+ */
+.unblock-game {
+  --line: 2px solid var(--charcoal);
+  --deep: #ad6236;
+  --edge: #8c877c;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.unblock-game > section {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  height: 100%;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 16px) max(16px, env(safe-area-inset-left));
+  animation: unblock-in 0.16s ease-out;
+}
+
+/* The page itself is locked while a game is open, so long screens scroll inside. */
+.unblock-game > .scrolls {
+  width: 100%;
+  padding-inline: max(16px, (100% - 528px) / 2);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@keyframes unblock-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.unblock-game :is(h1, h2, p, dl, dd, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.unblock-game ol {
+  list-style: none;
+}
+
+.unblock-game h1 {
+  outline: none;
+}
+
+.unblock-game button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.unblock-game :is(button, .block):focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 2px;
+}
+
+.unblock-game small {
+  color: var(--muted);
+  font-weight: var(--regular);
+}
+
+/* Top bar */
+.unblock-game .head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+}
+
+.unblock-game .head h1 {
+  flex: 1;
+  font-size: 22px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.15;
+}
+
+.unblock-game .round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  border-radius: 10px;
+}
+
+.unblock-game .round[data-do='settings'] {
+  margin: 0 -12px 0 auto;
+}
+
+.unblock-game .round:active {
+  background: var(--stone);
+}
+
+/* The main button is a lane that is open at the right, with the target in it. */
+.unblock-game .main {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  width: 100%;
+  height: 62px;
+  padding: 5px;
+  border: var(--line);
+  border-right-color: transparent;
+  border-radius: 10px 0 0 10px;
+  text-align: left;
+}
+
+.unblock-game .slab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 62%;
+  height: 100%;
+  padding: 0 14px 3px 16px;
+  border-radius: 7px;
+  background: var(--terracotta);
+  box-shadow: inset 0 -4px 0 var(--deep);
+  font-size: 19px;
+  font-weight: var(--bold);
+  white-space: nowrap;
+  transition: transform 0.14s ease-out;
+}
+
+.unblock-game .slab svg {
+  flex: none;
+  margin-right: -2px;
+}
+
+.unblock-game .main small {
+  flex: 1;
+  padding: 0 4px 0 10px;
+  color: var(--charcoal);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.unblock-game .main:active .slab {
+  transform: translateX(14px);
+}
+
+.unblock-game .quiet {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  font-weight: var(--medium);
+}
+
+.unblock-game .quiet:active {
+  background: var(--stone);
+}
+
+.unblock-game .link {
+  flex: none;
+  min-height: 46px;
+  font-weight: var(--medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.unblock-game nav {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.unblock-game .stars {
+  display: inline-flex;
+}
+
+/* A lane: the target is as far along as the player. It is out when everything is done. */
+.unblock-game .lane {
+  position: relative;
+  height: 26px;
+  padding: 3px;
+  border: var(--line);
+  border-right: 0;
+  border-radius: 7px 0 0 7px;
+  background: #ece6d9;
+}
+
+.unblock-game .lane i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+  margin-left: calc((100% - 44px) * var(--way));
+  border-radius: 4px;
+  background: var(--terracotta);
+  box-shadow: inset 0 -3px 0 var(--deep);
+}
+
+.unblock-game .lane svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Start */
+.unblock-game .home {
+  gap: clamp(8px, 2.1svh, 20px);
+}
+
+.unblock-game .intro {
+  flex: none;
+}
+
+.unblock-game .wordmark {
+  display: block;
+  width: min(100%, 440px, 62svh);
+  height: auto;
+}
+
+.unblock-game .intro p {
+  margin-top: 10px;
+  font-size: clamp(18px, 5.2vw, 23px);
+  font-weight: var(--medium);
+  letter-spacing: -0.01em;
+}
+
+.unblock-game .scene {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  max-height: 420px;
+  margin: auto 0;
+}
+
+.unblock-game .summary {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-weight: var(--medium);
+}
+
+.unblock-game .summary .lane {
+  grid-column: 1 / -1;
+}
+
+/* Levels */
+.unblock-game .total {
+  color: var(--muted);
+}
+
+.unblock-game .chapter {
+  flex: none;
+  padding: 18px 0 10px;
+}
+
+.unblock-game .chapter header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.unblock-game .chapter h2 {
+  font-size: 21px;
+  font-weight: var(--bold);
+  letter-spacing: -0.02em;
+}
+
+.unblock-game .chapter header p {
+  color: var(--muted);
+}
+
+.unblock-game .chapter ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 1.8vw, 8px);
+}
+
+.unblock-game .level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: clamp(58px, 18vw, 76px);
+  border-radius: 10px;
+}
+
+.unblock-game .level b {
+  font-size: clamp(20px, 6vw, 25px);
+  font-weight: var(--bold);
+  line-height: 1.1;
+}
+
+.unblock-game .level .stars svg {
+  width: clamp(13px, 4vw, 17px);
+  height: auto;
+}
+
+/* The colours of the blocks, one to a chapter. */
+.unblock-game .chapter {
+  --tint: #a9a4c8;
+  --shade: #6f699b;
+}
+
+.unblock-game .chapter:nth-of-type(4n + 2) {
+  --tint: #8da8bd;
+  --shade: #527189;
+}
+
+.unblock-game .chapter:nth-of-type(4n + 3) {
+  --tint: #d8c7ad;
+  --shade: #9c8560;
+}
+
+.unblock-game .chapter:nth-of-type(4n + 4) {
+  --tint: #91a995;
+  --shade: #56745c;
+}
+
+.unblock-game .level.done {
+  background: var(--tint);
+  box-shadow: inset 0 -4px 0 var(--shade);
+}
+
+.unblock-game .level.open {
+  border: 2px solid var(--edge);
+}
+
+.unblock-game .level.next {
+  border: 3px solid var(--charcoal);
+}
+
+.unblock-game .level.locked {
+  background: #ece6d9;
+  color: var(--muted);
+}
+
+.unblock-game .level.locked b {
+  font-weight: var(--medium);
+}
+
+.unblock-game .level.locked svg {
+  width: 18px;
+  height: 18px;
+}
+
+.unblock-game .level:active {
+  transform: translateY(2px);
+}
+
+.unblock-game .level.refused {
+  animation: unblock-no 0.26s;
+}
+
+@keyframes unblock-no {
+  25% {
+    transform: translateX(-5px);
+  }
+
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.unblock-game .toast {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-weight: var(--medium);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.16s, transform 0.16s;
+  pointer-events: none;
+}
+
+.unblock-game .toast.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* A level */
+.unblock-game > .play {
+  width: 100%;
+  touch-action: none;
+}
+
+.unblock-game .play > :is(.head, .tools) {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.unblock-game .play h1 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.unblock-game .count {
+  flex: none;
+  margin-right: 8px;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.unblock-game .count strong {
+  font-size: 26px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.unblock-game .count small {
+  display: block;
+  font-size: 14px;
+}
+
+/* The board reaches the edges of the screen, so the target can leave it. */
+.unblock-game .board {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  margin: 6px -16px 0;
+  /* Clear of the edge, where phones take a swipe for "back". */
+  padding: 0 2px 0 9px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.unblock-game .stage {
+  position: relative;
+}
+
+.unblock-game .plate {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.unblock-game .block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: calc(var(--unit) * 0.16);
+  cursor: grab;
+  will-change: transform;
+}
+
+.unblock-game .block svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The shadow is its own layer. It spreads when the block is taken up. */
+.unblock-game .block i {
+  position: absolute;
+  inset: calc(var(--unit) * 0.04);
+  border-radius: calc(var(--unit) * 0.13);
+  background: var(--charcoal);
+  opacity: 0.13;
+  transform: translateY(calc(var(--unit) * 0.05));
+  transition: opacity 0.12s, transform 0.12s;
+}
+
+.unblock-game .block.held {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+.unblock-game .block.held i {
+  opacity: 0.24;
+  transform: translateY(calc(var(--unit) * 0.085));
+}
+
+.unblock-game .over .block {
+  cursor: default;
+}
+
+/* A hint: the block to take, and the cells it goes to. */
+.unblock-game .wanted::after,
+.unblock-game .goal {
+  content: '';
+  position: absolute;
+  border: 3px solid var(--charcoal);
+  border-radius: calc(var(--unit) * 0.15);
+  pointer-events: none;
+}
+
+.unblock-game .wanted::after {
+  inset: 1px;
+  animation: unblock-pulse 1.1s ease-in-out infinite;
+}
+
+.unblock-game .goal {
+  z-index: 3;
+  border-style: dashed;
+  animation: unblock-pulse 1.1s 0.2s ease-in-out infinite;
+}
+
+.unblock-game .goal[hidden] {
+  display: none;
+}
+
+@keyframes unblock-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.unblock-game .message {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-height: 56px;
+  padding: 0 8px;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+  /* Chinese breaks after a comma, not inside a word. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.unblock-game .tools {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 460px;
+  transition: opacity 0.2s;
+}
+
+.unblock-game .tools button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  height: 62px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: var(--medium);
+}
+
+.unblock-game .tools button:active {
+  background: var(--stone);
+}
+
+.unblock-game .tools button:disabled {
+  border-color: var(--stone);
+  color: #77766f;
+  opacity: 0.6;
+  cursor: default;
+}
+
+.unblock-game .over .tools {
+  opacity: 0;
+}
+
+/* Finished */
+.unblock-game .result {
+  gap: clamp(5px, 3.2svh - 12px, 16px);
+}
+
+.unblock-game .result .head p {
+  font-weight: var(--medium);
+}
+
+.unblock-game .picture {
+  flex: 0 1 auto;
+  width: 100%;
+  height: clamp(110px, 33svh, 330px);
+  min-height: 84px;
+}
+
+.unblock-game .result h1 {
+  flex: none;
+  font-size: clamp(34px, 11.2vw, 58px);
+  font-weight: var(--bold);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.unblock-game .result > .stars {
+  flex: none;
+  align-self: center;
+  gap: 10px;
+}
+
+.unblock-game .result > .stars svg {
+  width: clamp(36px, 10.6vw, 50px);
+  height: auto;
+}
+
+.unblock-game .result .stars .on {
+  animation: unblock-star 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.unblock-game .result .stars .on:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.unblock-game .result .stars .on:nth-child(2) {
+  animation-delay: 0.36s;
+}
+
+.unblock-game .result .stars .on:nth-child(3) {
+  animation-delay: 0.52s;
+}
+
+@keyframes unblock-star {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+}
+
+.unblock-game .remark {
+  flex: none;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.unblock-game .numbers {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.unblock-game .numbers div {
+  padding: 2px 12px;
+  border-left: 2px solid var(--stone);
+}
+
+.unblock-game .numbers div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.unblock-game .numbers dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.unblock-game .numbers dd {
+  font-size: clamp(27px, 8.4vw, 38px);
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.unblock-game .numbers dd small {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.unblock-game .numbers .new dt {
+  color: #56745c;
+  font-weight: var(--bold);
+}
+
+.unblock-game .result .main {
+  margin-top: auto;
+}
+
+/* Records */
+.unblock-game .records .numbers {
+  padding: 14px 0 18px;
+}
+
+.unblock-game .records .note {
+  flex: none;
+  color: var(--muted);
+}
+
+.unblock-game .fewest-moves li {
+  display: grid;
+  justify-items: center;
+  padding-bottom: 8px;
+}
+
+.unblock-game .fewest-moves span {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.unblock-game .fewest-moves strong {
+  min-width: 46px;
+  padding: 1px 6px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  font-size: 23px;
+  font-weight: var(--bold);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.unblock-game .fewest-moves .fewest strong {
+  border-color: var(--charcoal);
+}
+
+/* Settings */
+.unblock-game .setting {
+  flex: none;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--stone);
+}
+
+.unblock-game .setting:last-child {
+  border: 0;
+}
+
+.unblock-game .setting h2 {
+  font-size: 19px;
+  font-weight: var(--bold);
+}
+
+.unblock-game .choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.unblock-game .choices button {
+  flex: 1;
+  height: 50px;
+  border: 2px solid var(--edge);
+  border-radius: 10px;
+  font-weight: var(--medium);
+}
+
+.unblock-game .choices button[aria-pressed='true'] {
+  border-color: var(--charcoal);
+  background: var(--charcoal);
+  color: var(--ivory);
+}

@@ -1,0 +1,750 @@
+/*
+ * WOBBLETTO: soft mechanics. Flat pieces with clean outlines on warm paper. Yellow means you can move it.
+ * What holds things up is a beam, and beams lean until everything on them is in place.
+ */
+.tilt-game {
+  --line: 2px solid var(--charcoal);
+  --stone-deep: #8c877c;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.tilt-game > section {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 560px);
+  height: 100%;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 8px) max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 16px) max(16px, env(safe-area-inset-left));
+  animation: tilt-in 0.16s ease-out;
+}
+
+/* The page itself is locked while a game is open, so long screens scroll inside. */
+.tilt-game > .scrolls {
+  width: 100%;
+  padding-inline: max(16px, (100% - 528px) / 2);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+@keyframes tilt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.tilt-game :is(h1, h2, p, dl, dd, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.tilt-game ol {
+  list-style: none;
+}
+
+.tilt-game h1 {
+  outline: none;
+}
+
+.tilt-game button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tilt-game :is(button, .slider):focus-visible {
+  outline: 3px solid var(--charcoal);
+  outline-offset: 3px;
+}
+
+.tilt-game small {
+  color: var(--muted);
+  font-weight: var(--regular);
+}
+
+/* Top bar */
+.tilt-game .head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 52px;
+}
+
+.tilt-game .head h1 {
+  flex: 1;
+  font-size: 22px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.15;
+}
+
+.tilt-game .round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  border-radius: 50%;
+}
+
+.tilt-game .round[data-do='settings'] {
+  margin: 0 -12px 0 auto;
+}
+
+.tilt-game .round:active {
+  background: var(--stone);
+}
+
+/* The main button is a platform with a ball at its high end. */
+.tilt-game .main {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 58px;
+  margin-top: 22px;
+  padding: 0 18px;
+  border: var(--line);
+  border-radius: 5px;
+  background: linear-gradient(var(--butter) 82%, #d8c675 82%);
+  text-align: left;
+  transition: transform 0.16s ease-out;
+}
+
+.tilt-game .main span {
+  font-size: 19px;
+  font-weight: var(--bold);
+}
+
+.tilt-game .main small {
+  margin-left: auto;
+  color: var(--charcoal);
+  font-size: 15px;
+}
+
+.tilt-game .main i {
+  position: absolute;
+  right: 26px;
+  bottom: 100%;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #b4683a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #f3c4a0, var(--terracotta) 50%);
+  transition: transform 0.2s ease-in;
+}
+
+.tilt-game .main:active {
+  transform: rotate(-1.6deg);
+}
+
+.tilt-game .main:active i {
+  transform: translateX(-60px);
+}
+
+.tilt-game .quiet {
+  flex: 1;
+  min-height: 50px;
+  padding: 0 14px;
+  border: var(--line);
+  border-radius: 5px;
+  font-weight: var(--medium);
+}
+
+.tilt-game .quiet:active {
+  background: var(--stone);
+}
+
+.tilt-game .link {
+  flex: none;
+  min-height: 46px;
+  font-weight: var(--medium);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tilt-game nav {
+  display: flex;
+  flex: none;
+  gap: 10px;
+}
+
+.tilt-game .stars {
+  display: inline-flex;
+}
+
+/* Start */
+.tilt-game .home {
+  gap: clamp(8px, 1.9svh, 18px);
+}
+
+.tilt-game .intro {
+  flex: none;
+}
+
+.tilt-game .wordmark {
+  display: block;
+  width: min(100%, 440px, 62svh);
+  height: auto;
+  margin-left: -5px;
+}
+
+.tilt-game .intro p {
+  font-size: clamp(18px, 5.2vw, 23px);
+  font-weight: var(--medium);
+  letter-spacing: -0.01em;
+}
+
+.tilt-game .home .board {
+  pointer-events: none;
+}
+
+.tilt-game .summary {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
+  font-weight: var(--medium);
+}
+
+.tilt-game .gauge {
+  grid-column: 1 / -1;
+  height: 12px;
+  border: var(--line);
+  border-radius: 3px;
+}
+
+.tilt-game .gauge i {
+  display: block;
+  height: 100%;
+  background: var(--butter);
+}
+
+/* A chapter: five balls on a beam over a point. */
+.tilt-game .total {
+  color: var(--muted);
+}
+
+.tilt-game .chapter {
+  flex: none;
+  padding: 18px 0 10px;
+}
+
+.tilt-game .chapter header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tilt-game .chapter h2 {
+  font-size: 21px;
+  font-weight: var(--bold);
+  letter-spacing: -0.02em;
+}
+
+.tilt-game .chapter header p {
+  color: var(--muted);
+}
+
+.tilt-game .beam {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.tilt-game .beam::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 26px;
+  height: 20px;
+  background: var(--charcoal);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translateX(-50%);
+}
+
+.tilt-game .beam ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  justify-items: center;
+  padding: 0 4px 13px;
+  transform: rotate(var(--lean));
+  transform-origin: 50% 100%;
+}
+
+.tilt-game .beam ol::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 13px;
+  border: var(--line);
+  background: var(--butter);
+}
+
+.tilt-game .level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(52px, 17vw, 70px);
+  height: clamp(52px, 17vw, 70px);
+  border: 2px solid #b4683a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #f3c4a0, var(--terracotta) 55%);
+}
+
+.tilt-game .level b {
+  font-size: clamp(18px, 5.6vw, 23px);
+  font-weight: var(--bold);
+  line-height: 1.1;
+}
+
+.tilt-game .level .stars svg {
+  width: clamp(11px, 3.5vw, 14px);
+  height: auto;
+}
+
+.tilt-game .level.open {
+  border-color: var(--charcoal);
+  background: var(--ivory);
+}
+
+.tilt-game .level.next {
+  border-width: 4px;
+}
+
+.tilt-game .level.locked {
+  border-color: var(--stone);
+  background: none;
+  color: var(--muted);
+}
+
+.tilt-game .level.locked b {
+  font-weight: var(--medium);
+}
+
+.tilt-game .level.locked svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tilt-game .level.refused {
+  animation: tilt-no 0.26s;
+}
+
+@keyframes tilt-no {
+  25% {
+    transform: translateX(-5px);
+  }
+
+  60% {
+    transform: translateX(4px);
+  }
+}
+
+.tilt-game .toast {
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  margin-top: auto;
+  padding: 12px 20px;
+  border-radius: 5px;
+  background: var(--charcoal);
+  color: var(--ivory);
+  font-weight: var(--medium);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.16s, transform 0.16s;
+  pointer-events: none;
+}
+
+.tilt-game .toast.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* A level */
+.tilt-game > .play {
+  width: 100%;
+  touch-action: none;
+}
+
+.tilt-game .play > :is(.head, .tools) {
+  width: min(100%, 560px);
+  margin-inline: auto;
+}
+
+.tilt-game .play h1 small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.tilt-game .count {
+  flex: none;
+  margin-right: 8px;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.tilt-game .count strong {
+  font-size: 26px;
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  font-variant-numeric: tabular-nums;
+}
+
+.tilt-game .count small {
+  display: block;
+  font-size: 14px;
+}
+
+.tilt-game .board {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Balls leave the board at the edges of the screen, not in mid-air. */
+.tilt-game .play .board {
+  margin: 4px -16px 0;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.tilt-game .stage {
+  position: relative;
+}
+
+.tilt-game .stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tilt-game .piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  will-change: transform;
+}
+
+.tilt-game .piece svg {
+  position: absolute;
+  width: var(--unit);
+  height: var(--unit);
+  overflow: visible;
+}
+
+.tilt-game .piece.gone {
+  visibility: hidden;
+}
+
+.tilt-game .platform.held {
+  opacity: 0.45;
+}
+
+.tilt-game .guide {
+  pointer-events: none;
+}
+
+.tilt-game .guide .arc {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.tilt-game .guide text {
+  fill: var(--charcoal);
+  font: var(--bold) 46px var(--font);
+  text-anchor: middle;
+}
+
+.tilt-game .guide .hinted {
+  animation: tilt-pulse 1.2s ease-in-out infinite;
+}
+
+.tilt-game .guide .invite {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 5;
+  stroke-dasharray: 14 12;
+  animation: tilt-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes tilt-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.tilt-game .slider {
+  position: absolute;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.tilt-game .message {
+  display: grid;
+  flex: none;
+  place-content: center;
+  min-height: 52px;
+  padding: 0 8px;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+  /* Chinese breaks after a comma, not inside a word. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.tilt-game .tools {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 460px;
+  transition: opacity 0.2s;
+}
+
+.tilt-game .tools button {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  height: 62px;
+  border: 2px solid var(--stone-deep);
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: var(--medium);
+}
+
+.tilt-game .tools button:active {
+  background: var(--stone);
+}
+
+.tilt-game .tools button:disabled {
+  border-color: var(--stone);
+  color: #77766f;
+  opacity: 0.6;
+  cursor: default;
+}
+
+.tilt-game .tools .urged {
+  border-color: var(--charcoal);
+  background: var(--butter);
+}
+
+.tilt-game .over .tools {
+  opacity: 0;
+}
+
+/* Finished */
+.tilt-game .result {
+  gap: clamp(5px, 3.2svh - 12px, 16px);
+}
+
+.tilt-game .result .head p {
+  font-weight: var(--medium);
+}
+
+.tilt-game .picture {
+  flex: 0 1 auto;
+  width: 100%;
+  height: clamp(110px, 34svh, 340px);
+  min-height: 84px;
+}
+
+.tilt-game .result h1 {
+  flex: none;
+  font-size: clamp(38px, 12.4vw, 62px);
+  font-weight: var(--bold);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tilt-game .result .stars {
+  flex: none;
+  align-self: center;
+  gap: 10px;
+}
+
+.tilt-game .result > .stars svg {
+  width: clamp(36px, 10.6vw, 50px);
+  height: auto;
+}
+
+.tilt-game .result .stars .on {
+  animation: tilt-star 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.tilt-game .result .stars .on:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.tilt-game .result .stars .on:nth-child(2) {
+  animation-delay: 0.36s;
+}
+
+.tilt-game .result .stars .on:nth-child(3) {
+  animation-delay: 0.52s;
+}
+
+@keyframes tilt-star {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.6);
+  }
+}
+
+.tilt-game .remark {
+  flex: none;
+  font-weight: var(--medium);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.tilt-game .numbers {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tilt-game .numbers div {
+  padding: 2px 12px;
+  border-left: 2px solid var(--stone);
+}
+
+.tilt-game .numbers div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.tilt-game .numbers dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tilt-game .numbers dd {
+  font-size: clamp(27px, 8.4vw, 38px);
+  font-weight: var(--bold);
+  letter-spacing: var(--tight);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.tilt-game .numbers dd small {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.tilt-game .numbers .new dt {
+  color: #56745c;
+  font-weight: var(--bold);
+}
+
+.tilt-game .result .main {
+  margin-top: auto;
+}
+
+.tilt-game .result .main i {
+  display: none;
+}
+
+/* Records */
+.tilt-game .records .numbers {
+  padding: 14px 0 20px;
+}
+
+.tilt-game .records .note {
+  flex: none;
+  color: var(--muted);
+}
+
+.tilt-game .shelf li {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.tilt-game .shelf .level {
+  width: 44px;
+  height: 44px;
+}
+
+.tilt-game .shelf .level b {
+  font-size: 18px;
+}
+
+.tilt-game .shelf strong {
+  padding-bottom: 4px;
+  font-size: 22px;
+  font-weight: var(--bold);
+  line-height: 1.2;
+}
+
+/* Settings */
+.tilt-game .setting {
+  flex: none;
+  padding: 18px 0;
+  border-bottom: 2px solid var(--stone);
+}
+
+.tilt-game .setting:last-child {
+  border: 0;
+}
+
+.tilt-game .setting h2 {
+  font-size: 19px;
+  font-weight: var(--bold);
+}
+
+.tilt-game .choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.tilt-game .choices button {
+  flex: 1;
+  height: 50px;
+  border: var(--line);
+  border-radius: 5px;
+  font-weight: var(--medium);
+}
+
+.tilt-game .choices button[aria-pressed='true'] {
+  background: var(--charcoal);
+  color: var(--ivory);
+}
