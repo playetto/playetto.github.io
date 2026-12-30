@@ -17,8 +17,11 @@ describe('what the public gets', () => {
     expect(licenses).not.toContain('>');
   });
 
-  it('asks no other server for anything and leaves no cookies', () => {
-    for (const path of ['index.html', ...files('src')]) {
+  it('asks no other server for anything and leaves no cookies, apart from counting', () => {
+    // The one file that may speak to another server, and the one server it speaks to.
+    const counting = join('src', 'platform', 'services', 'Statistics.ts');
+    expect(readFileSync(counting, 'utf8').match(/https?:\/\/[^'`]+/g)).toEqual(['https://playetto.goatcounter.com/count']);
+    for (const path of ['index.html', ...files('src')].filter((path) => path !== counting)) {
       const text = readFileSync(path, 'utf8').replace(/http:\/\/www\.w3\.org\//g, '');
       expect(text, path).not.toMatch(/\bfetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|document\.cookie|https?:\/\//);
     }

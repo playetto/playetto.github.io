@@ -42,6 +42,8 @@ export class GameProgress implements Kept {
   /** What an old save brought with it, when one was moved over just now. */
   readonly migrated: ConvertedSave | null = null;
   private readonly document: VersionedDocument<GameSave>;
+  /** Called with the level's id each time a result is saved, which is once for every win. */
+  onResult: (levelId: string) => void = () => undefined;
   /** Settings the player has chosen since the page was opened. */
   private readonly chosen = new Set<string>();
 
@@ -90,6 +92,7 @@ export class GameProgress implements Kept {
       lastPlayed: new Date().toISOString(),
       records: { ...save.records, [levelId]: change(save.records[levelId] ?? null) },
     }));
+    this.onResult(levelId);
   }
 
   setting<T extends SettingValue>(name: string, fallback: T): T {

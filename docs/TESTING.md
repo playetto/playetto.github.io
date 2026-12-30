@@ -1,4 +1,15 @@
-# Testing report: ready for the public (version 1.4.1)
+# Testing report: statistics (version 1.4.2)
+
+30 December 2026. 650 unit tests pass, and 228 browser tests of the platform, records, brand, daily challenge, desktop and statistics on every screen size. The tests of the four games' own rules in the browser were last run for 1.4.1. No game's code has changed since.
+
+| Area | What was checked | Result |
+| --- | --- | --- |
+| Counting | On the public address, one count for opening PLAYETTO, one for the game, one for the win, numbered as players see the levels | Pass |
+| Privacy | A count holds the name of what happened and nothing else. No cookie goes with it. No other file speaks to another server | Pass |
+| Elsewhere | On any other address, nothing is sent | Pass |
+| Blocked | With the counter blocked, the game plays and saves as before, without an error | Pass |
+
+# Earlier: ready for the public (version 1.4.1)
 
 30 December 2026. Everything passes: 646 unit tests and 598 browser tests. 20 browser tests are skipped on purpose, as before: runs through all 30 levels of a game play on one of the five phone and tablet sizes.
 

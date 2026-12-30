@@ -15,6 +15,7 @@ import { progressPage } from './pages/progress';
 import type { Page, PageData } from './pages/types';
 import type { Drafts } from './services/drafts';
 import { GameLauncher } from './services/GameLauncher';
+import type { Statistics } from './services/Statistics';
 
 const CONTENT: Readonly<Record<PageName, Page>> = { home: homePage, games: homePage, daily: dailyPage, progress: progressPage, preferences: preferencesPage };
 
@@ -30,7 +31,7 @@ export class App {
   private readonly scrolled = new Map<string, number>();
   private shownEntry = '';
 
-  constructor(private readonly root: HTMLElement, gameContainer: HTMLElement, private readonly progress: ProgressService, private readonly drafts: Drafts) {
+  constructor(private readonly root: HTMLElement, gameContainer: HTMLElement, private readonly progress: ProgressService, private readonly drafts: Drafts, private readonly statistics: Statistics) {
     this.data = { progress, daily: new DailyService(RELEASED, progress) };
     this.launcher = new GameLauncher(gameContainer, (game, container) => this.hostFor(game, container), () => progress.ready);
     setLanguage(progress.language(navigator.languages ?? [navigator.language]));
@@ -48,11 +49,15 @@ export class App {
     // At midnight the date, the challenge and the streak are all out of date.
     dayClock.onChange(() => {
       if (this.page) this.render(this.page, window.scrollY);
+      // On phones the page can stay open for days.
+      statistics.opened();
     });
+    for (const game of RELEASED) progress.for(game.id).onResult = (levelId) => statistics.won(game, levelId);
     root.addEventListener('click', (event) => this.followLink(event));
   }
 
   start(): void {
+    this.statistics.opened();
     this.router.start();
   }
 
@@ -68,6 +73,7 @@ export class App {
     if (route.kind === 'game') {
       this.page = null;
       this.stopPage();
+      if (this.launcher.current !== route.game) this.statistics.game(route.game);
       this.launcher.open(route.game, route.screen);
       this.label(route.game);
       return;

@@ -91,6 +91,10 @@ A game describes its result as a `ResultCard`: game, puzzle, verdict, figures, s
 
 **Changing the format.** Raise `schema` and add a step to `upgrades` that turns the previous version into the new one.
 
+## Statistics
+
+`src/platform/services/Statistics.ts` is the only file that speaks to another server. On `playetto.github.io`, and nowhere else, it tells GoatCounter when PLAYETTO is opened (`/`), when a game is opened (`/sortetto`) and when a level is won (`sortetto-level-07`, numbered as players see them, or `tracetto-daily`). It is a plain request without cookies, so no code from outside runs in the page. A copy published elsewhere needs its own address and counter there, or none.
+
 ## Not built yet
 
 - Achievements. There is no empty folder for them.
